@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050716" />
+    <title>CineMatch — Find your next favorite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="search-dock wrap" aria-label="Search movies and web series">
+        <form class="movie-search-form" id="movie-search-form" role="search">
+          <label class="movie-search" id="movie-search-wrap">
+            <span aria-hidden="true">⌕</span>
+            <input id="movie-search" type="search" placeholder="Search movies, web series, actors, or genres" autocomplete="off" />
+            <span class="search-spinner" id="search-spinner" aria-hidden="true"></span>
+          </label>
+          <button type="submit" class="search-submit-btn" id="search-submit-btn">Search</button>
+        </form>
+      </section>
+
+      <nav class="nav wrap">
+        <a class="brand" href="#top" aria-label="CineMatch home"><span class="brand-mark">C</span>CINEMATCH</a>
+        <div class="nav-links">
+          <button class="nav-taste" id="open-taste" type="button">Taste &amp; order</button>
+          <a href="#discover">Discover</a>
+          <a href="#library">My library <span id="watchlist-count">0</span></a>
+        </div>
+        <div class="profile-wrap">
+          <button class="profile" id="profile-btn" type="button" aria-label="Library options" aria-expanded="false" aria-controls="profile-menu">S</button>
+          <div class="account-prompt" id="account-prompt" hidden>
+            <button type="button" class="prompt-close" id="prompt-dismiss" aria-label="Dismiss">×</button>
+            <p class="prompt-title">Personalize CineMatch</p>
+            <p class="prompt-text">Sign in to save your favourites and playlist.</p>
+            <button type="button" class="primary-btn prompt-login-btn" id="prompt-login">Sign in <span>→</span></button>
+          </div>
+          <div class="profile-menu" id="profile-menu" hidden>
+            <p class="profile-menu-title" id="profile-user-label">Guest</p>
+            <button type="button" id="menu-login">Sign in / Create account</button>
+            <button type="button" id="menu-open-taste">Edit taste profile</button>
+            <button type="button" id="menu-clear-recent">Clear recently viewed</button>
+            <button type="button" id="menu-clear-favs">Clear favourites</button>
+            <button type="button" id="menu-logout" class="logout-btn" hidden>Sign out</button>
+          </div>
+        </div>
+      </nav>
+
+      <section class="jio-toolbar wrap" aria-label="Filters by type, language, OTT, and category">
+        <div class="filter-row">
+          <span class="filter-tag">TYPE</span>
+          <div class="media-tabs" id="media-tabs" aria-label="Content type">
+            <button type="button" class="active" data-type="all">All</button>
+            <button type="button" data-type="movie">Movies</button>
+            <button type="button" data-type="tv">Web Series</button>
+          </div>
+          <span class="filter-tag">LANGUAGE</span>
+          <div class="language-tabs" id="language-tabs">
+            <button type="button" class="active" data-language="All">All</button>
+            <button type="button" data-language="Telugu">Telugu</button>
+            <button type="button" data-language="Telugu dubbed">Telugu dubbed</button>
+            <button type="button" data-language="Hindi">Hindi</button>
+            <button type="button" data-language="Tamil">Tamil</button>
+            <button type="button" data-language="Malayalam">Malayalam</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-tag">OTT APPS</span>
+          <div class="ott-tabs" id="ott-tabs" aria-label="Filter by OTT app">
+            <button type="button" class="active" data-ott="all">All OTT</button>
+            <button type="button" data-ott="netflix">Netflix</button>
+            <button type="button" data-ott="prime">Prime Video</button>
+            <button type="button" data-ott="hotstar">Hotstar</button>
+            <button type="button" data-ott="aha">Aha</button>
+            <button type="button" data-ott="zee5">Zee5</button>
+            <button type="button" data-ott="sonyliv">SonyLIV</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-tag">CATEGORY</span>
+          <div class="category-tabs" id="category-tabs" aria-label="Filter by category">
+            <button type="button" class="active" data-category="all">All Categories</button>
+            <button type="button" data-category="Action">Action</button>
+            <button type="button" data-category="Comedy">Comedy</button>
+            <button type="button" data-category="Drama">Drama</button>
+            <button type="button" data-category="Horror">Horror</button>
+            <button type="button" data-category="Romance">Romance</button>
+            <button type="button" data-category="Sci-fi">Sci-fi</button>
+            <button type="button" data-category="Thriller">Thriller</button>
+            <button type="button" data-category="Animation">Animation</button>
+            <button type="button" data-category="Documentary">Documentary</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-results wrap" id="quick-results" hidden>
+        <div class="quick-results-head">
+          <span id="quick-results-count"></span>
+          <button type="button" id="clear-search" class="text-btn">Clear search</button>
+        </div>
+        <div class="search-loading" id="search-loading" hidden>
+          <div class="search-loading-bar"><span class="spinner-dot"></span> Searching TMDB catalog…</div>
+          <div class="movie-grid">
+            <div class="skeleton-card"><div class="skeleton-poster"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+            <div class="skeleton-card"><div class="skeleton-poster"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+            <div class="skeleton-card"><div class="skeleton-poster"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+            <div class="skeleton-card"><div class="skeleton-poster"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+          </div>
+        </div>
+        <div class="movie-grid" id="quick-results-grid"></div>
+      </section>
+
+      <section class="movie-spotlight wrap" id="movie-spotlight" hidden>
+        <div class="spotlight-backdrop" id="spotlight-backdrop"></div>
+        <button type="button" class="spotlight-close" id="spotlight-close" aria-label="Close movie details">×</button>
+        <div class="spotlight-grid">
+          <div class="spotlight-poster-wrap">
+            <img class="spotlight-poster" id="spotlight-poster" alt="" />
+          </div>
+          <div class="spotlight-info">
+            <p class="eyebrow" id="spotlight-eyebrow"><i></i> SELECTED TITLE</p>
+            <h2 id="spotlight-title"></h2>
+            <p class="spotlight-tagline" id="spotlight-tagline" hidden></p>
+            <div class="spotlight-badges" id="spotlight-badges"></div>
+            <p class="spotlight-overview" id="spotlight-overview"></p>
+            <div class="spotlight-specs" id="spotlight-specs"></div>
+            <div class="spotlight-ott" id="spotlight-ott"></div>
+            <div class="spotlight-actions">
+              <button type="button" class="primary-btn" id="spotlight-trailer">Play trailer <span>▶</span></button>
+              <button type="button" class="secondary-btn" id="spotlight-fav">+ Add to favourites</button>
+              <a class="secondary-btn" id="spotlight-imdb" target="_blank" rel="noreferrer">IMDb ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="discover wrap" id="discover" hidden>
+        <div class="discover-title">
+          <div><p class="eyebrow">CURATED FOR YOU</p><h2>Your next watch</h2></div>
+          <button type="button" class="text-btn" id="shuffle">↻ Refresh picks</button>
+        </div>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">✦</div>
+          <h3>Your cinema is waiting.</h3>
+          <p>Open Taste &amp; order or click Personalize picks to build a tailored lineup.</p>
+        </div>
+        <div class="results-scroll"><div class="movie-grid" id="movie-grid" aria-live="polite"></div></div>
+      </section>
+
+      <section class="hero wrap" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow"><i></i> LATEST RELEASES · INDIA</p>
+          <h1>Fresh movies.<br /><em>Always current.</em></h1>
+          <p class="intro">Search every title, filter by language, and find the right place to watch it.</p>
+          <div class="hero-actions">
+            <a href="#catalog" class="primary-btn">Browse all movies <span>↓</span></a>
+            <button type="button" class="secondary-btn" id="hero-taste">Personalize picks <span>✦</span></button>
+          </div>
+        </div>
+        <div class="hero-art" id="hero-art" aria-label="Featured movies showcase">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="poster-stack" id="hero-poster-stack">
+            <div class="poster back-left"><span id="hero-back-left">TELUGU<br />FIRST</span></div>
+            <div class="poster back"><span id="hero-back-right">WEB<br />SERIES</span></div>
+            <div class="poster front" id="hero-front-card">
+              <img class="hero-poster-img" id="hero-poster-img" src="hero-poster.jpg" alt="Featured movie poster" />
+              <div class="poster-vignette"></div>
+              <div class="poster-title" id="hero-poster-title">CINEMA<br /><b>REDEFINED</b></div>
+              <small id="hero-poster-meta">MOVIES &amp; SERIES · INDIA</small>
+            </div>
+          </div>
+          <div class="rating-chip" id="hero-rating-chip">✦ 4.9 <span>featured now</span></div>
+          <div class="hero-dots" id="hero-dots"></div>
+        </div>
+      </section>
+
+      <section class="taste-section" id="taste" hidden>
+        <div class="wrap">
+          <div class="section-heading">
+            <div class="taste-title-row">
+              <div>
+                <p class="eyebrow">01 — TASTE PROFILE</p>
+                <h2>What are you in the mood for?</h2>
+              </div>
+              <button type="button" class="modal-close taste-close" id="close-taste" aria-label="Close preferences">×</button>
+            </div>
+            <p>Pick genres, then drag or use arrows to put your favourites at the top. The order matters.</p>
+          </div>
+          <div class="taste-layout">
+            <div>
+              <div class="genre-grid" id="genre-grid"></div>
+              <div class="filters">
+                <div class="filter-label">PACING <span>Choose one</span></div>
+                <div class="segmented" id="pacing">
+                  <button type="button" data-value="Slow burn">Slow burn</button>
+                  <button type="button" class="active" data-value="Balanced">Balanced</button>
+                  <button type="button" data-value="Edge of seat">Edge of seat</button>
+                </div>
+              </div>
+              <div class="filters">
+                <div class="filter-label">RELEASE ERA</div>
+                <div class="segmented" id="era">
+                  <button type="button" data-value="Classic">Before 2000</button>
+                  <button type="button" data-value="Modern">2000–2015</button>
+                  <button type="button" class="active" data-value="Current">2016–now</button>
+                </div>
+              </div>
+            </div>
+            <aside class="ranking-card">
+              <div class="rank-head">
+                <div><span class="rank-number">02</span><h3>Your genre order</h3></div>
+                <button type="button" id="clear-ranking">Clear</button>
+              </div>
+              <p class="rank-help" id="rank-help">Select at least 1 genre to unlock your matches.</p>
+              <ol id="ranking-list"></ol>
+              <button type="button" class="recommend-btn" id="recommend-btn" disabled>Show my matches <span>→</span></button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="library wrap recent-top" id="library">
+        <div class="discover-title">
+          <div><p class="eyebrow">CONTINUE WATCHING</p><h2>Your recent playlist</h2></div>
+        </div>
+        <div class="library-layout">
+          <div>
+            <div class="library-label">RECENTLY VIEWED</div>
+            <div class="library-grid" id="recent-grid"><p class="library-empty">Trailers you play will appear here.</p></div>
+          </div>
+          <div>
+            <div class="library-label">FAVOURITES</div>
+            <div class="library-grid" id="favorites-grid"><p class="library-empty">Save movies you love for later.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog" id="catalog">
+        <div class="wrap">
+          <div class="discover-title">
+            <div><p class="eyebrow">BROWSE BY CATEGORY</p><h2>Explore every kind of story</h2></div>
+            <p class="catalog-note">TMDB ratings shown · Streaming availability (IN)</p>
+          </div>
+          <p class="api-status" id="api-status" hidden></p>
+          <div id="category-shelves"></div>
+          <div class="load-more-wrap" id="load-more-wrap" hidden>
+            <button type="button" class="secondary-btn load-more-btn" id="load-more-btn">Show more movies <span>↓</span></button>
+          </div>
+          <nav class="pagination" id="pagination" aria-label="Movie pages"></nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <a class="brand" href="#top"><span class="brand-mark">C</span>CINEMATCH</a>
+      <p>Find the story that stays with you. Movie &amp; streaming data by TMDB.</p>
+      <span>© 2026</span>
+    </footer>
+
+    <div class="auth-modal" id="auth-modal" hidden aria-hidden="true">
+      <div class="modal-backdrop" id="auth-backdrop"></div>
+      <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-heading">
+        <button type="button" class="auth-close" id="auth-close" aria-label="Continue without signing in">×</button>
+        <div class="auth-brand"><span class="brand-mark">C</span>CINEMATCH</div>
+        <h2 id="auth-heading">Welcome back</h2>
+        <p class="auth-sub" id="auth-sub">Sign in to access movies, web series, and your personal watchlist.</p>
+        <div class="auth-tabs" id="auth-tabs">
+          <button type="button" class="active" data-mode="login">Sign in</button>
+          <button type="button" data-mode="register">Create account</button>
+        </div>
+        <form id="auth-form">
+          <label class="auth-field" id="auth-name-wrap" hidden>
+            <span>Full name</span>
+            <input id="auth-name" type="text" placeholder="Your name" autocomplete="name" />
+          </label>
+          <label class="auth-field">
+            <span>Email</span>
+            <input id="auth-email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </label>
+          <label class="auth-field">
+            <span>Password</span>
+            <input id="auth-password" type="password" placeholder="At least 6 characters" autocomplete="current-password" required />
+          </label>
+          <p class="auth-error" id="auth-error" hidden></p>
+          <button type="submit" class="primary-btn auth-submit" id="auth-submit">Sign in <span>→</span></button>
+          <button type="button" class="auth-guest-btn" id="auth-guest">Continue as guest</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="trailer-modal" id="trailer-modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-label="Movie trailer">
+        <button type="button" class="modal-close" data-close-modal aria-label="Close trailer">×</button>
+        <div class="trailer-frame" id="trailer-frame"></div>
+        <a class="youtube-fallback" id="trailer-youtube" target="_blank" rel="noreferrer">Open this trailer on YouTube ↗</a>
+      </div>
+    </div>
+
+    <template id="movie-template">
+      <article class="movie-card">
+        <div class="movie-image">
+          <img class="poster-img" alt="" decoding="async" />
+          <span class="movie-score"></span>
+          <button type="button" class="save-btn" aria-label="Add to favourites" aria-pressed="false">+</button>
+          <div class="movie-overlay">
+            <button type="button" class="watch-btn">Play trailer <span>▶</span></button>
+          </div>
+        </div>
+        <div class="movie-info">
+          <p class="movie-meta"></p>
+          <h3></h3>
+          <p class="movie-match"></p>
+          <p class="movie-ott"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
