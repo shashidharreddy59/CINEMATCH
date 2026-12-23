@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const crypto = require('crypto');
 const { URL } = require('url');
 
@@ -28,8 +29,9 @@ const env = loadEnv(path.join(root, '.env'));
 const key = process.env.TMDB_API_KEY || env.TMDB_API_KEY || '';
 const port = Number(process.env.PORT || env.PORT || 3000);
 
-const USERS_FILE = path.join(root, 'users.json');
-const SECRET_FILE = path.join(root, '.session-secret');
+const dataDir = process.env.VERCEL ? os.tmpdir() : root;
+const USERS_FILE = path.join(dataDir, 'users.json');
+const SECRET_FILE = path.join(dataDir, '.session-secret');
 
 function getSessionSecret() {
   if (process.env.SESSION_SECRET || env.SESSION_SECRET) {
@@ -892,7 +894,7 @@ async function handleAuth(req, res, pathname) {
   return send(res, 404, { error: 'Not found' });
 }
 
-const server = http.createServer(async (req, res) => {
+async function handleRequest(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'POST') {
     return send(res, 405, { error: 'Method not allowed' });
   }
@@ -926,8 +928,12 @@ const server = http.createServer(async (req, res) => {
   } catch (err) {
     return send(res, 500, { error: 'Live movie service temporarily unavailable' });
   }
-});
+}
 
-server.listen(port, () => {
-  console.log(`CineMatch is running at http://localhost:${port}`);
-});
+if (require.main === module) {
+  http.createServer(handleRequest).listen(port, () => {
+    console.log(`CineMatch is running at http://localhost:${port}`);
+  });
+}
+
+module.exports = handleRequest;
